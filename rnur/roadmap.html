@@ -78,6 +78,29 @@
       filter: brightness(1.1);
     }
 
+    .allocation-index details {
+      margin: 10px 0;
+      border: 1px solid var(--bg-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .allocation-index summary {
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      background: var(--bg-card);
+    }
+
+    .allocation-index-table {
+      table-layout: auto;
+    }
+
+    .allocation-index-table td {
+      text-align: left;
+      white-space: normal;
+    }
+
     .gloss-list {
       list-style: none;
       padding: 0;
@@ -305,6 +328,35 @@
 
         <div id="rdmap-placeholder" class="rdmap-placeholder">Press a tab to show its roadmap.</div>
 
+        <section id="full-upstream-allocation-index" class="allocation-index">
+          <h2 class="rdmap-set-label">Complete Set 1 Upstream Allocation Index</h2>
+          <p class="rdmap-desc">All CSUR/shared, UCSUR-only, and red-square SPUCE allocation ranges from the
+            <a href="UNIDATA/S1/Blocks.txt">Set 1 Blocks source</a>, including BMP PUA, Plane 15, and Plane 16.
+            Entries are loaded from that source so the index stays aligned with the compatibility map.</p>
+          <p id="allocation-index-status" role="status" aria-live="polite">Loading allocation records…</p>
+          <details>
+            <summary id="allocation-index-csur-summary">CSUR-listed / shared allocations</summary>
+            <table class="rdmap-table allocation-index-table">
+              <thead><tr><th>Set 1 range</th><th>Allocation</th></tr></thead>
+              <tbody id="allocation-index-csur"></tbody>
+            </table>
+          </details>
+          <details>
+            <summary id="allocation-index-ucsur-summary">UCSUR-only allocations</summary>
+            <table class="rdmap-table allocation-index-table">
+              <thead><tr><th>Set 1 range</th><th>Allocation</th></tr></thead>
+              <tbody id="allocation-index-ucsur"></tbody>
+            </table>
+          </details>
+          <details>
+            <summary id="allocation-index-spuce-summary">SPUCE allocations (red-square records)</summary>
+            <table class="rdmap-table allocation-index-table">
+              <thead><tr><th>Set 1 range</th><th>Allocation</th></tr></thead>
+              <tbody id="allocation-index-spuce"></tbody>
+            </table>
+          </details>
+        </section>
+
         <div id="tab-set1" class="rdmap-tabpanel">
 
           <h2 class="rdmap-set-label">SET 1 — Global Stability Layer</h2>
@@ -483,16 +535,15 @@
               <tr>
                 <td align="center"><b>F5xx</b></td>
                 <td colspan="12" align="center" class="c-spuce">Number Forms Extended-I (F500–F5BF)</td>
-                <td colspan="4" align="center" class="c-rnur">Placeholder (F5C0–F5FF)</td>
+                <td colspan="4" align="center">??? (F5C0–F5FF)</td>
               </tr>
               <tr>
                 <td align="center"><b>F6xx</b></td>
-                <td colspan="16" align="center" class="c-rnur">Placeholder (F600–F6FF)</td>
+                <td colspan="16" align="center" class="c-spuce">Miscellaneous Symbols Extended-I (F600–F6FF)</td>
               </tr>
               <tr>
                 <td align="center"><b>F7xx</b></td>
-                <td colspan="3" align="center" class="c-rnur">Placeholder (F700–F71F)</td>
-                <td colspan="13" align="center">??? (F720–F7FF)</td>
+                <td colspan="16" align="center" class="c-rnur">Pogi (F700–F7FF)</td>
               </tr>
               <tr>
                 <td align="center"><b>F8xx</b></td>
@@ -509,9 +560,11 @@
             SPUCE allocation map, represented within RNUR Set 1 (SPUCE supplies the allocations; RNUR owns the sets).
             The six former RNUR Set 1 scripts — Benjamin Franklin's Phonetic Additions, Loopiform, Sulat Hiligaynon,
             Western Script, Zurjon, and Foldian — were evicted under the Set 1 &rarr; Set 2 migration and relocated to
-            contiguous ranges at <code>U+E820–U+E99F</code> in the Set 2 sandbox. The former <code>???</code>
-            reservations at <code>U+EE60–U+EE8F</code> and <code>U+EFB0–U+EFFF</code> were dissolved into permanent
-            space and are not carried over into Set 2.</p>
+            contiguous ranges at <code>U+E820–U+E99F</code> in the Set 2 sandbox. Placeholder was subsequently
+            relocated from Set 1 <code>U+F5C0–U+F71F</code> to Set 2 <code>U+E9A0–U+EAFF</code>; its embassy mirror
+            remains at <code>U+F92C0–U+F941F</code>. The former <code>???</code> reservations at
+            <code>U+EE60–U+EE8F</code> and <code>U+EFB0–U+EFFF</code> were dissolved into permanent space. Pogi now
+            occupies <code>U+F700–U+F7FF</code> provisionally, with no character repertoire assigned.</p>
 
           <h3 class="rdmap-sub-label">Plane 15 (U+F0000–U+FFFFF)</h3>
           <p class="rdmap-desc">Plane 15 is tentatively mapped out by SPUCE into the thirteen zones below. Two of
@@ -5087,6 +5140,101 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="../app.js?v=2"></script>
   <script>
+    const allocationIndexGroups = [
+      {
+        marker: 'Core CSUR / Shared Allocations',
+        bodyId: 'allocation-index-csur',
+        summaryId: 'allocation-index-csur-summary',
+        label: 'CSUR-listed / shared',
+        colorClass: 'c-ucsur-csur'
+      },
+      {
+        marker: 'UCSUR-Only Allocations',
+        bodyId: 'allocation-index-ucsur',
+        summaryId: 'allocation-index-ucsur-summary',
+        label: 'UCSUR-only',
+        colorClass: 'c-ucsur-no-csur'
+      },
+      {
+        marker: 'SPUCE Project Allocations (🟥)',
+        bodyId: 'allocation-index-spuce',
+        summaryId: 'allocation-index-spuce-summary',
+        label: 'SPUCE',
+        colorClass: 'c-spuce'
+      }
+    ];
+
+    function parseAllocationSection(blocksText, marker) {
+      const lines = blocksText.split(/\r?\n/);
+      const sectionStart = lines.findIndex(function (line) {
+        return line.startsWith('# --- ' + marker);
+      });
+      if (sectionStart === -1) {
+        throw new Error('section not found: ' + marker);
+      }
+
+      const allocations = [];
+      for (let i = sectionStart + 1; i < lines.length; i++) {
+        if (lines[i].startsWith('# --- ')) { break; }
+        const match = lines[i].match(/^([0-9A-F]+)\.\.([0-9A-F]+);\s*(.+)$/i);
+        if (match) {
+          allocations.push({ start: match[1], end: match[2], name: match[3] });
+        }
+      }
+      if (allocations.length === 0) {
+        throw new Error('section has no allocation records: ' + marker);
+      }
+      return allocations;
+    }
+
+    function renderAllocationSection(allocations, group) {
+      const body = document.getElementById(group.bodyId);
+      const rows = allocations.map(function (allocation) {
+        const row = document.createElement('tr');
+        const rangeCell = document.createElement('td');
+        const range = document.createElement('code');
+        range.textContent = 'U+' + allocation.start + '–U+' + allocation.end;
+        rangeCell.className = group.colorClass;
+        rangeCell.appendChild(range);
+
+        const nameCell = document.createElement('td');
+        nameCell.className = group.colorClass;
+        nameCell.textContent = allocation.name;
+        row.append(rangeCell, nameCell);
+        return row;
+      });
+      body.replaceChildren(...rows);
+      document.getElementById(group.summaryId).textContent =
+        group.label + ' allocations (' + allocations.length + ')';
+      return allocations.length;
+    }
+
+    async function loadAllocationIndex() {
+      const status = document.getElementById('allocation-index-status');
+      try {
+        const response = await fetch('UNIDATA/S1/Blocks.txt');
+        if (!response.ok) {
+          throw new Error('Blocks.txt request failed with HTTP ' + response.status);
+        }
+        const blocksText = await response.text();
+        let total = 0;
+        const counts = allocationIndexGroups.map(function (group) {
+          const allocations = parseAllocationSection(blocksText, group.marker);
+          const count = renderAllocationSection(allocations, group);
+          total += count;
+          return group.label + ': ' + count;
+        });
+        status.textContent = 'Loaded ' + total + ' allocations from Blocks.txt (' +
+          counts.join(', ') + ').';
+      } catch (error) {
+        status.textContent = 'Could not load the complete allocation index: ' + error.message +
+          '. Use the linked Set 1 Blocks source.';
+        console.error('RNUR allocation index failed to load:', error);
+      }
+    }
+
+    loadAllocationIndex();
+
     document.querySelectorAll('.rdmap-tab').forEach(function (tab) {
       tab.addEventListener('click', function () {
         document.querySelectorAll('.rdmap-tab').forEach(function (t) { t.classList.remove('active'); });
