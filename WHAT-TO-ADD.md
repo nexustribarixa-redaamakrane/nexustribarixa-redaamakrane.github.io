@@ -27,7 +27,7 @@ Because RNUR shares physical PUA space with upstream registries ((U)CSUR and SPU
 | Tier | Classification & Territory | Conflict Resolution & Eviction Mechanism |
 | :--- | :--- | :--- |
 | **Tier A** | Hardened Slots & Structural Gaps | 1:1 Parallel Addressing Mirror into Set 2 (e.g. Set 1 `U+100580` $\rightarrow$ Set 2 `U+100580`), `UPSTREAM_COLLISION` flag deployment, and runtime font layer overrides. |
-| **Tier B** | Provisional Territory (BMP `F5C0–F5FF`, Pogi `F700–F7FF`, `F820–F87F` & Plane 15 Gaps) | Dynamic database migration down to Set 2 base sandbox rows upon upstream collision, glyph metric refactoring, and Set 1 slot clearance. The six RNUR scripts formerly leased in BMP `EE00–EFFF` now live at Set 2 `E820–E99F`; Placeholder was relocated to `E9A0–EAFF`. The permanent RNUR embassy ranges `F9000–F9FFF` and `FB000–FBFFF` are not `???` territory. |
+| **Tier B** | Provisional Territory (BMP `F5C0–F5FF`, Pogi `F700–F76F`, `F770–F7FF`, `F820–F87F` & Plane 15 Gaps) | Dynamic database migration down to Set 2 base sandbox rows upon upstream collision, glyph metric refactoring, and Set 1 slot clearance. The six RNUR scripts formerly leased in BMP `EE00–EFFF` now live at Set 2 `E820–E99F`; Placeholder was relocated to `E9A0–EAFF`. The permanent RNUR embassy ranges `F9000–F9FFF` and `FB000–FBFFF` are not `???` territory. |
 
 'njoy browsing this page!
 
@@ -68,7 +68,8 @@ A summary Roadmap to the Reddit Neographical Unicode Registry is available in th
 | `EF70–EFFF` | Quốc âm tân tự | SPUCE Allocation | SPUCE | Covers the former RNUR `???` reservation `EFB0–EFFF`, dissolved into permanent space |
 | `F5C0–F5FF` | Reserved | Reserved | — | Tier B provisional `???` gap following Placeholder's relocation to Set 2 |
 | `F600–F6FF` | Miscellaneous Symbols Extended-I | SPUCE Allocation | SPUCE | SPUCE allocation represented in RNUR Set 1 |
-| `F700–F7FF` | Pogi | Provisional Lease / Pending Upstream Ratification | — | 256 code points; abugida for Indonesian and Malay; no individual character assignments |
+| `F700–F76F` | Pogi | Provisional Lease / Pending Upstream Ratification | — | 112 code points; abugida for Indonesian and Malay; no individual character assignments |
+| `F770–F7FF` | Reserved | Reserved | — | Provisional RNUR `???` open space |
 | `F820–F87F` | Reserved | Reserved | — | Tier B provisional `???` gap / Structural Reservation |
 
 The `EE00–EFFF` interval was previously held by six provisional RNUR scripts; under the **Set 1 → Set 2 migration** they were evicted and relocated to `E820–E99F` in Set 2 (see below), while the interval is now fully allocated to the nine-script SPUCE map. SPUCE supplies those allocation definitions; RNUR represents them in its own Set 1 layer, since SPUCE does not use RNUR's Set 1 / Set 2 architecture. The former `???` reservations at `EE60–EE8F` and `EFB0–EFFF` were dissolved into permanent space rather than migrated.

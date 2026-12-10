@@ -154,7 +154,7 @@
               </tr>
               <tr>
                 <td><strong>Tier B</strong></td>
-                <td>Provisional Territory (BMP <code>F5C0–F5FF</code>, Pogi at <code>F700–F7FF</code>, <code>F820–F87F</code> &amp; Plane 15 Gaps)</td>
+                <td>Provisional Territory (BMP <code>F5C0–F5FF</code>, Pogi at <code>F700–F76F</code>, <code>F770–F7FF</code>, <code>F820–F87F</code> &amp; Plane 15 Gaps)</td>
                 <td>Dynamic database migration down to Set 2 base sandbox rows upon upstream collision, glyph metric
                   refactoring, and Set 1 slot clearance. Every RNUR script allocated in <code>???</code> territory,
                   including Pogi, follows this policy. The permanent RNUR embassy ranges
@@ -307,13 +307,20 @@
                 <td>SPUCE allocation represented in RNUR Set 1</td>
               </tr>
               <tr>
-                <td><code>F700–F7FF</code></td>
+                <td><code>F700–F76F</code></td>
                 <td>Pogi</td>
                 <td>Provisional Lease / Pending Upstream Ratification</td>
                 <td>—</td>
-                <td>256 code points; abugida intended for Indonesian and Malay. No individual character assignments
+                <td>112 code points; abugida intended for Indonesian and Malay. No individual character assignments
                   are registered. Subject to Set 2 relocation if Kreative's UCSUR or SPUCE allocates overlapping
                   code points.</td>
+              </tr>
+              <tr>
+                <td><code>F770–F7FF</code></td>
+                <td>Reserved</td>
+                <td>Reserved</td>
+                <td>—</td>
+                <td>Provisional RNUR <code>???</code> open space</td>
               </tr>
               <tr>
                 <td><code>F820–F87F</code></td>
@@ -333,7 +340,8 @@
           reservations at <code>EE60–EE8F</code> and <code>EFB0–EFFF</code> were dissolved into permanent space rather
           than migrated. The named <code>Placeholder</code> allocation moved from Set 1
           <code>F5C0–F71F</code> to Set 2 <code>E9A0–EAFF</code>; its separate RNUR embassy mirror remains at
-          <code>F92C0–F941F</code>. Pogi now occupies Set 1 <code>F700–F7FF</code> provisionally.</p>
+          <code>F92C0–F941F</code>. Pogi provisionally occupies Set 1 <code>F700–F76F</code>; the remaining
+          <code>F770–F7FF</code> range stays open as <code>???</code> space.</p>
 
         <h5 style="margin-top: 14px; font-size: 15px;">Plane 15 (U+F0000–U+FFFFF)</h5>
         <div class="table-container">
