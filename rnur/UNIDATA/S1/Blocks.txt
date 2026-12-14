@@ -210,7 +210,7 @@ F9000..F900F; Benjamin Franklin's Phonetic Additions (RNUR Embassy Space in SPUC
 F9010..F905F; Loopiform (RNUR Embassy Space in SPUCE)
 F9090..F90DF; Sulat Hiligaynon (RNUR Embassy Space in SPUCE)
 F90E0..F912F; Western Script (RNUR Embassy Space in SPUCE)
-F9420..F948F; Pogi (RNUR Embassy Space in SPUCE)
+F9420..F948F; Pogi (RNUR Embassy Mirror)
 FB130..FB16F; Zurjon (RNUR Embassy Space in SPUCE)
 FB170..FB1AF; Foldian (RNUR Embassy Space in SPUCE)
 
